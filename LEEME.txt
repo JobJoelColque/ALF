@@ -1,0 +1,54 @@
+ALF - SUCESIÓN DE ALATAMURA LUIS FRANCISCO
+=========================================
+
+Este proyecto es una copia independiente y editable de la landing page.
+No modifica el sitio publicado anteriormente.
+
+ESTRUCTURA
+index.html         Página principal
+gestion.html       Bandeja de consultas (requiere backend)
+css/styles.css     Estilos, responsive y animaciones
+js/scripts.js      Menú, carrusel, animaciones y contacto
+js/gestion.js      Lógica de la bandeja
+img/               Logo, fotografías e imágenes WEBP optimizadas
+docs/catalogo.pdf  Catálogo original
+backend/           Código del servidor y pruebas
+
+VISTA LOCAL
+Descomprimir todo el ZIP sin cambiar las carpetas de lugar.
+Abrir index.html con el navegador. No hace falta instalar Bootstrap.
+El formulario muestra un aviso al intentar enviar desde file://, porque
+la vista local no tiene servidor ni puede recibir archivos.
+
+FORMULARIO Y BANDEJA
+El backend conserva la lógica de la página publicada: valida los campos
+y los PDF (hasta 8 MiB), guarda consultas y adjuntos en almacenamiento R2
+privado, y protege el acceso a la bandeja con una clave del servidor.
+No contiene una contraseña ni credenciales de producción.
+
+Para compilar el backend con Node.js (20 o superior):
+  node backend/build.mjs
+  node backend/test.mjs
+El archivo generado está en backend/dist/index.mjs.
+Para alojar el backend en Cloudflare Workers, configurar un binding
+R2 llamado BUCKET y un secreto de entorno ADMIN_PASSWORD. Publicar
+el Worker compilado en la misma dirección que sirve el sitio.
+No configurar acceso público al bucket de archivos.
+
+El formulario llama a POST /api/contacto. La bandeja usa /api/gestion
+y /api/gestion/pdf. No se envían notificaciones de correo.
+
+HOSTING ESTÁTICO
+GitHub Pages y un alojamiento estático sin backend permiten visualizar
+la página, pero no procesan el formulario ni los PDF.
+Para utilizar Netlify Forms en su lugar hay que adaptar el HTML y el
+JavaScript, habilitar detección de formularios y comprobar el envío.
+En caso de documentación técnica privada o datos personales, configurar
+también la protección apropiada de los archivos adjuntos. No usar un
+servicio de archivos públicos para planos confidenciales.
+Referencia: https://docs.netlify.com/manage/forms/setup/
+
+Antes de publicar para clientes reales, comprobar el formulario con un
+PDF de prueba e incorporar medidas de protección frente a spam, política
+de privacidad, retención de datos y manejo seguro de archivos. El sistema
+actual no incluye antivirus ni notificaciones de correo.
